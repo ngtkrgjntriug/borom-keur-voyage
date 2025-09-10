@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keur Borom Daradji Kheweul - Agence de Voyage</title>
+    <style>
+        /* Styles de base */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #003366;
+            overflow-x: hidden;
+        }
+        
+        /* Animation de l'avion en fond */
+        @keyframes fly {
+            0% { transform: translateX(-200px) translateY(50px) rotate(10deg); }
+            50% { transform: translateX(50vw) translateY(0) rotate(0deg); }
+            100% { transform: translateX(100vw) translateY(100px) rotate(-10deg); }
+        }
+        
+        .airplane-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .airplane {
+            position: absolute;
+            width: 150px;
+            height: auto;
+            animation: fly 20s linear infinite;
+            opacity: 0.2;
+        }
+        
+        /* Bannière principale */
+        .hero-banner {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.8) 0%, rgba(0, 153, 255, 0.6) 100%);
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Sections */
+        .section {
+            padding: 100px 0;
+            position: relative;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 70px;
+            color: #0066cc;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #0066cc;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease-out;
+        }
+        
+        .section:hover .section-title::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        /* Promotions */
+        .promo-container {
+            perspective: 1000px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .promo-carousel {
+            display: flex;
+            gap: 30px;
+            padding: 30px 0;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .promo-card {
+            min-width: 350px;
+            scroll-snap-align: center;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        
+        .promo-card:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: 0 15px 35px rgba(0, 102, 204, 0.3);
+        }
+        
+        .promo-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .promo-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 102, 204, 0.1), rgba(0, 102, 204, 0.5));
+        }
+        
+        .promo-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff3333;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Galerie destinations */
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .destination-card {
+            position: relative;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.1);
+            transition: all 0.5s ease;
+        }
+        
+        .destination-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+        
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 102, 204, 0.9), transparent);
+            color: white;
+            padding: 30px 20px 20px;
+            transform: translateY(100px);
+            transition: transform 0.5s ease;
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 102, 204, 0.2);
+        }
+        
+        .destination-card:hover .destination-img {
+            transform: scale(1.1);
+        }
+        
+        .destination-card:hover .destination-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Processus de réservation */
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            text-align: center;
+            width: 250px;
+            position: relative;
+            padding-top: 100px;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: #0066cc;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+            transition: all 0.5s ease;
+        }
+        
+        .step:hover .step-number {
+            transform: translateX(-50%) scale(1.1);
+            background: #004d99;
+        }
+        
+        .step-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #0066cc;
+            transition: all 0.5s ease;
+        }
+        
+        .step:hover .step-icon {
+            transform: scale(1.2);
+            color: #004d99;
+        }
+        
+        /* Contact */
+        .contact-section {
+            background: linear-gradient(135deg, #0066cc 0%, #0099ff 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            background: white;
+            color: #0066cc;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+        
+        .contact-btn:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Animation au scroll */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .destination-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Animation de l'avion en fond -->
+    <div class="airplane-bg">
+        <img src="https://cdn-icons-png.flaticon.com/512/47/47015.png" alt="Avion" class="airplane">
+        <img src="https://cdn-icons-png.flaticon.com/512/47/47015.png" alt="Avion" class="airplane" style="top: 30%; animation-delay: 5s; animation-duration: 25s;">
+        <img src="https://cdn-icons-png.flaticon.com/512/47/47015.png" alt="Avion" class="airplane" style="top: 70%; animation-delay: 10s; animation-duration: 30s;">
+    </div>
+
+    <!-- Bannière principale -->
+    <section class="hero-banner">
+        <div class="hero-content animate-on-scroll" style="animation: fadeIn 1.5s ease-out;">
+            <h1 style="font-size: 4rem; margin-bottom: 20px; text-shadow: 2px 2px 5px rgba(0,0,0,0.3);">Keur Borom Daradji Kheweul</h1>
+            <p style="font-size: 1.8rem; margin-bottom: 40px; text-shadow: 1px 1px 3px rgba(0,0,0,0.3);">Votre billet pour l'évasion ultime</p>
+            <a href="#promotions" style="background: white; color: #0066cc; padding: 18px 40px; border-radius: 50px; font-size: 1.2rem; text-decoration: none; font-weight: bold; transition: all 0.3s ease; display: inline-block; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">Découvrez nos offres</a>
+        </div>
+    </section>
+
+    <!-- Section Promotions -->
+    <section id="promotions" class="section">
+        <h2 class="section-title animate-on-scroll">NOS OFFRES EXCEPTIONNELLES</h2>
+        <div class="promo-container">
+            <div class="promo-carousel">
+                <!-- Carte 1 -->
+                <div class="promo-card animate-on-scroll">
+                    <div class="promo-img" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                        <div class="promo-badge">-30%</div>
+                    </div>
+                    <div style="padding: 25px;">
+                        <h3 style="margin: 0 0 10px; color: #0066cc; font-size: 1.5rem;">PROMO ÉTÉ</h3>
+                        <p style="margin: 0; color: #666;">Profitez de réductions exceptionnelles sur toutes nos destinations estivales</p>
+                        <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: bold; color: #0066cc; font-size: 1.2rem;">À partir de 299€</span>
+                            <button style="background: #0066cc; color: white; border: none; padding: 8px 20px; border-radius: 50px; cursor: pointer; transition: all 0.3s ease;">Voir l'offre</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carte 2 -->
+                <div class="promo-card animate-on-scroll" style="animation-delay: 0.2s;">
+                    <div class="promo-img" style="background-image: url('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                        <div class="promo-badge">-25%</div>
+                    </div>
+                    <div style="padding: 25px;">
+                        <h3 style="margin: 0 0 10px; color: #0066cc; font-size: 1.5rem;">FIN D'ANNÉE</h3>
+                        <p style="margin: 0; color: #666;">Offres spéciales jusqu'au 02 Janvier</p>
+                        <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: bold; color: #0066cc; font-size: 1.2rem;">À partir de 349€</span>
+                            <button style="background: #0066cc; color: white; border: none; padding: 8px 20px; border-radius: 50px; cursor: pointer; transition: all 0.3s ease;">Voir l'offre</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carte 3 -->
+                <div class="promo-card animate-on-scroll" style="animation-delay: 0.4s;">
+                    <div class="promo-img" style="background-image: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                        <div class="promo-badge">DERNIÈRE MINUTE</div>
+                    </div>
+                    <div style="padding: 25px;">
+                        <h3 style="margin: 0 0 10px; color: #0066cc; font-size: 1.5rem;">ESCAPADES</h3>
+                        <p style="margin: 0; color: #666;">Billets à prix réduits pour des départs immédiats</p>
+                        <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: bold; color: #0066cc; font-size: 1.2rem;">À partir de 199€</span>
+                            <button style="background: #0066cc; color: white; border: none; padding: 8px 20px; border-radius: 50px; cursor: pointer; transition: all 0.3s ease;">Voir l'offre</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerie Destinations -->
+    <section class="section" style="background-color: #f5f9ff;">
+        <h2 class="section-title animate-on-scroll">EXPLOREZ LE MONDE</h2>
+        <div class="destination-grid">
+            <!-- Destination 1 -->
+            <div class="destination-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1431274172761-fca41d930114?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Paris" class="destination-img">
+                <div class="destination-overlay">
+                    <h3 style="margin: 0 0 10px;">PARIS</h3>
+                    <p style="margin: 0;">À partir de 150€</p>
+                </div>
+            </div>
+            
+            <!-- Destination 2 -->
+            <div class="destination-card animate-on-scroll" style="animation-delay: 0.1s;">
+                <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="New York" class="destination-img">
+                <div class="destination-overlay">
+                    <h3 style="margin: 0 0 10px;">NEW YORK</h3>
+                    <p style="margin: 0;"> </p>
+                </div>
+            </div>
+            
+            <!-- Destination 3 -->
+            <div class="destination-card animate-on-scroll" style="animation-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Dubai" class="destination-img">
+                <div class="destination-overlay">
+                    <h3 style="margin: 0 0 10px;">DUBAI</h3>
+                    <p style="margin: 0;"> </p>
+                </div>
+            </div>
+            
+            <!-- Destination 4 -->
+            <div class="destination-card animate-on-scroll" style="animation-delay: 0.3s;">
+                <img src="https://images.unsplash.com/photo-1533107862482-0e6974b06ec4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Tokyo" class="destination-img">
+                <div class="destination-overlay">
+                    <h3 style="margin: 0 0 10px;">TOKYO</h3>
+                    <p style="margin: 0;"> </p>
+                </div>
+            </div>
+            
+            <!-- Destination 5 -->
+            <div class="destination-card animate-on-scroll" style="animation-delay: 0.4s;">
+                <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Londres" class="destination-img">
+                <div class="destination-overlay">
+                    <h3 style="margin: 0 0 10px;">LONDRES</h3>
+                    <p style="margin: 0;">À partir de 179€</p>
+                </div>
+            </div>
+            
+            <!-- Destination 6 -->
+            <div class="destination-card animate-on-scroll" style="animation-delay: 0.5s;">
+                <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Rome" class="destination-img">
+                <div class="destination-overlay">
+                    <h3 style="margin: 0 0 10px;">ROME</h3>
+                    <p style="margin: 0;">À partir de 199€</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processus de réservation -->
+    <section class="section">
+        <h2 class="section-title animate-on-scroll">RÉSERVER EN 3 ÉTAPES</h2>
+        <div class="steps-container">
+            <!-- Étape 1 -->
+            <div class="step animate-on-scroll">
+                <div class="step-number">1</div>
+                <div class="step-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <h3 style="color: #0066cc; margin-bottom: 15px;">Choisissez</h3>
+                <p>Sélectionnez votre destination de rêve parmi nos offres exceptionnelles</p>
+            </div>
+            
+            <!-- Étape 2 -->
+            <div class="step animate-on-scroll" style="animation-delay: 0.2s;">
+                <div class="step-number">2</div>
+                <div class="step-icon"><i class="fas fa-calendar-check"></i></div>
+                <h3 style="color: #0066cc; margin-bottom: 15px;">Réservez</h3>
+                <p>En ligne ou par téléphone en quelques minutes seulement</p>
+            </div>
+            
+            <!-- Étape 3 -->
+            <div class="step animate-on-scroll" style="animation-delay: 0.4s;">
+                <div class="step-number">3</div>
+                <div class="step-icon"><i class="fas fa-plane-departure"></i></div>
+                <h3 style="color: #0066cc; margin-bottom: 15px;">Voyagez</h3>
+                <p>Embarquez pour des vacances inoubliables en toute sérénité</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px;">PRÊT À DÉCOUVRIR LE MONDE ?</h2>
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px;">Contactez-nous dès maintenant pour profiter de nos meilleures offres</p>
+        <div style="font-size: 1.5rem; margin-bottom: 20px;">
+            <p><i class="fas fa-phone" style="margin-right: 10px;"></i> +221 77 767 29 16</p>
+            <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Médina - rue 29X30</p>
+        </div>
+        <a href="#" class="contact-btn animate-on-scroll" style="animation-delay: 0.3s;"><i class="fas fa-paper-plane" style="margin-right: 10px;"></i> RÉSERVER MAINTENANT</a>
+    </section>
+
+    <script>
+        // Animation au scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = `slideIn 0.8s ${entry.target.dataset.delay || '0s'} ease-out forwards`;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animateElements.forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Animation du carrousel (défilement automatique)
+            const carousel = document.querySelector('.promo-carousel');
+            if (carousel) {
+                let scrollAmount = 0;
+                const scrollSpeed = 1;
+                const scrollWidth = carousel.scrollWidth - carousel.clientWidth;
+                
+                function autoScroll() {
+                    if (scrollAmount < scrollWidth) {
+                        scrollAmount += scrollSpeed;
+                        carousel.scrollLeft = scrollAmount;
+                    } else {
+                        scrollAmount = 0;
+                        carousel.scrollLeft = 0;
+                    }
+                    requestAnimationFrame(autoScroll);
+                }
+                
+                // Démarrer après un délai
+                setTimeout(autoScroll, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
